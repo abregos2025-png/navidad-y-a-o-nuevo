@@ -10,7 +10,6 @@
     :root {
       --gold: #f8dfa0;
       --cream: #fff8eb;
-      --blue: #168df0;
       --night: #07152b;
     }
     * { box-sizing: border-box; }
@@ -23,9 +22,9 @@
       text-align: center;
       font-family: Georgia, "Times New Roman", serif;
       background:
-        radial-gradient(ellipse at 50% 65%, rgba(24, 105, 82, .25), transparent 42%),
-        radial-gradient(ellipse at 50% 0%, #1b3a61 0%, transparent 54%),
-        linear-gradient(160deg, #040b18, var(--night) 58%, #0a2038);
+        radial-gradient(ellipse at 50% 68%, rgba(26, 113, 83, .30), transparent 43%),
+        radial-gradient(ellipse at 50% 0%, #1d426b 0%, transparent 55%),
+        linear-gradient(160deg, #030a17, var(--night) 58%, #0a2038);
     }
     body::before {
       content: "";
@@ -33,14 +32,15 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      opacity: .55;
+      opacity: .62;
       background-image:
         radial-gradient(1px 1px at 12% 18%, #fff 98%, transparent),
         radial-gradient(1.5px 1.5px at 78% 14%, #fff 98%, transparent),
         radial-gradient(1px 1px at 88% 43%, #fff 98%, transparent),
         radial-gradient(1px 1px at 22% 57%, #fff 98%, transparent),
         radial-gradient(1.5px 1.5px at 67% 68%, #fff 98%, transparent),
-        radial-gradient(1px 1px at 39% 31%, #fff 98%, transparent);
+        radial-gradient(1px 1px at 39% 31%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 54% 9%, #fff 98%, transparent);
     }
     #snow, #fireworks {
       position: fixed;
@@ -54,9 +54,9 @@
     .page {
       position: relative;
       z-index: 2;
-      width: min(100% - 30px, 760px);
+      width: min(100% - 30px, 820px);
       margin: 0 auto;
-      padding: 38px 0 36px;
+      padding: 38px 0 42px;
     }
     .eyebrow {
       margin: 0 0 10px;
@@ -80,21 +80,46 @@
       font-size: clamp(1.12rem, 4vw, 1.65rem);
       line-height: 1.5;
     }
-    .tree-wrap { width: min(100%, 410px); margin: 12px auto 0; }
+    .tree-wrap {
+      width: min(100%, 540px);
+      margin: 8px auto 0;
+      position: relative;
+    }
+    .tree-wrap::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: 13%; right: 13%; bottom: 3%; height: 9%;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, .34);
+      filter: blur(19px);
+    }
     .tree-wrap svg {
       display: block;
       width: 100%;
       height: auto;
-      filter: drop-shadow(0 18px 24px rgba(0,0,0,.25));
+      overflow: visible;
+      filter: drop-shadow(0 18px 25px rgba(0,0,0,.28));
+    }
+    .tree-light {
+      animation: treeTwinkle 1.8s ease-in-out infinite alternate;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .tree-light:nth-child(3n) { animation-delay: .55s; }
+    .tree-light:nth-child(3n + 1) { animation-delay: 1.05s; }
+    @keyframes treeTwinkle {
+      from { opacity: .48; filter: drop-shadow(0 0 1px currentColor); }
+      to { opacity: 1; filter: drop-shadow(0 0 7px currentColor); }
     }
     .wish {
-      max-width: 590px;
-      margin: 0 auto 16px;
+      max-width: 620px;
+      margin: 2px auto 16px;
       color: #eee7d9;
       font-size: clamp(1rem, 3vw, 1.18rem);
       line-height: 1.85;
     }
-    .signature-block { margin: 20px auto 8px; }
+    .signature-block { margin: 22px auto 8px; }
     .signature-label {
       margin: 0 0 2px;
       color: #d7c8a6;
@@ -102,29 +127,47 @@
       letter-spacing: .2em;
       text-transform: uppercase;
     }
-    .signature { display: block; width: min(90%, 330px); height: auto; margin: 0 auto; }
+    .signature {
+      display: block;
+      width: min(90%, 330px);
+      height: auto;
+      margin: 0 auto;
+    }
     .signature .shadow {
-      fill: none; stroke: #04132d; stroke-width: 11;
-      stroke-linecap: round; stroke-linejoin: round;
+      fill: none;
+      stroke: #04132d;
+      stroke-width: 11;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
     .signature .main {
-      fill: none; stroke: url(#ink); stroke-width: 6.2;
-      stroke-linecap: round; stroke-linejoin: round;
+      fill: none;
+      stroke: url(#ink);
+      stroke-width: 6.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
     .signature .shine {
-      fill: none; stroke: #b8edff; stroke-width: 1.25;
-      stroke-linecap: round; opacity: .9;
+      fill: none;
+      stroke: #b8edff;
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      opacity: .9;
     }
-    .signature-caption { margin: -2px 0 0; color: #c7d8ed; font: italic 1rem Georgia, serif; }
+    .signature-caption {
+      margin: -2px 0 0;
+      color: #c7d8ed;
+      font: italic 1rem Georgia, serif;
+    }
     .song-card {
-      width: min(100%, 570px);
-      margin: 26px auto 0;
-      padding: 22px 20px;
+      width: min(100%, 600px);
+      margin: 28px auto 0;
+      padding: 22px 20px 18px;
       border: 1px solid rgba(248, 223, 160, .3);
       border-radius: 22px;
-      background: rgba(3, 13, 29, .48);
-      box-shadow: 0 12px 34px rgba(0,0,0,.16);
-      backdrop-filter: blur(6px);
+      background: rgba(3, 13, 29, .57);
+      box-shadow: 0 12px 34px rgba(0,0,0,.18);
+      backdrop-filter: blur(7px);
     }
     .song-card h2 {
       margin: 0 0 7px;
@@ -132,25 +175,48 @@
       font-size: 1.45rem;
       font-weight: 400;
     }
-    .song-note { margin: 0 0 15px; color: #c7d1df; font: .8rem/1.5 Arial, sans-serif; }
-    .lyrics { margin: 0; color: #f4ead6; font-size: 1rem; line-height: 1.85; }
-    .lyrics p { margin: 12px 0; }
-    .chorus { color: #ffe1a0; font-style: italic; }
+    .song-note {
+      margin: 0 0 16px;
+      color: #c7d1df;
+      font: .82rem/1.6 Arial, sans-serif;
+    }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid rgba(255, 229, 173, .3);
+      border-radius: 14px;
+      background: #020711;
+      box-shadow: 0 8px 25px rgba(0,0,0,.26);
+    }
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .music-note {
+      margin: 13px 0 0;
+      color: #d6dceb;
+      font: .78rem/1.6 Arial, sans-serif;
+    }
     .actions {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 11px;
-      margin: 23px auto 0;
+      margin: 24px auto 0;
     }
     button {
       min-height: 46px;
       border: 1px solid rgba(255, 221, 150, .78);
       border-radius: 999px;
-      padding: 12px 19px;
+      padding: 12px 20px;
       color: #fff0ce;
       background: rgba(255,255,255,.07);
-      font: .9rem Arial, sans-serif;
+      font: .92rem Arial, sans-serif;
       cursor: pointer;
       transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
     }
@@ -159,8 +225,16 @@
       background: rgba(255,217,130,.15);
       box-shadow: 0 5px 22px rgba(255,215,130,.13);
     }
-    button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
-    .hint { min-height: 1.2em; margin: 12px 0 0; color: #cfdae9; font: .78rem Arial, sans-serif; }
+    button:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 4px;
+    }
+    .hint {
+      min-height: 1.2em;
+      margin: 12px 0 0;
+      color: #cfdae9;
+      font: .78rem Arial, sans-serif;
+    }
     .footer {
       margin: 25px 0 0;
       color: #b8ad98;
@@ -168,17 +242,21 @@
       letter-spacing: .17em;
       text-transform: uppercase;
     }
-    @media (max-width: 420px) {
+    @media (max-width: 480px) {
       .page { padding-top: 28px; }
-      .song-card { padding: 19px 14px; }
+      .song-card { padding: 18px 13px 15px; }
       button { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
   <canvas id="snow" aria-hidden="true"></canvas>
   <canvas id="fireworks" aria-hidden="true"></canvas>
@@ -188,38 +266,228 @@
     <h1>¡FELIZ NAVIDAD!</h1>
     <p class="new-year">Y un próspero Año Nuevo ✨</p>
 
+    <!-- ÁRBOL NAVIDEÑO MÁS DETALLADO -->
     <div class="tree-wrap">
-      <svg viewBox="0 0 400 390" role="img" aria-label="Árbol navideño decorado">
+      <svg viewBox="0 0 520 610" role="img" aria-label="Árbol navideño frondoso con nieve, luces, esferas, guirnaldas y regalos">
         <defs>
-          <linearGradient id="green1" x1="0" y1="0" x2="1" y2="1">
-            <stop stop-color="#45a878"/><stop offset=".48" stop-color="#176447"/><stop offset="1" stop-color="#073b31"/>
+          <linearGradient id="pineBase" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#287f59"/>
+            <stop offset=".32" stop-color="#176446"/>
+            <stop offset=".72" stop-color="#0b4938"/>
+            <stop offset="1" stop-color="#052c27"/>
           </linearGradient>
-          <linearGradient id="green2" x1="0" y1="0" x2="1" y2="0">
-            <stop stop-color="#2c865d"/><stop offset=".5" stop-color="#15573f"/><stop offset="1" stop-color="#0a3b31"/>
+          <linearGradient id="pineLight" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#4aab75"/>
+            <stop offset=".45" stop-color="#23815a"/>
+            <stop offset="1" stop-color="#0a4837"/>
           </linearGradient>
-          <linearGradient id="wood"><stop stop-color="#583322"/><stop offset=".5" stop-color="#a16b43"/><stop offset="1" stop-color="#523020"/></linearGradient>
-          <radialGradient id="goldBall"><stop stop-color="#fff4c4"/><stop offset=".5" stop-color="#f5d17a"/><stop offset="1" stop-color="#a96d27"/></radialGradient>
-          <radialGradient id="redBall"><stop stop-color="#ffd0b8"/><stop offset=".5" stop-color="#c74e59"/><stop offset="1" stop-color="#702a3b"/></radialGradient>
-          <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="pineDark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1c6849"/>
+            <stop offset="1" stop-color="#052c28"/>
+          </linearGradient>
+          <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0">
+            <stop stop-color="#42251b"/>
+            <stop offset=".45" stop-color="#a66d43"/>
+            <stop offset="1" stop-color="#4d2b1d"/>
+          </linearGradient>
+          <linearGradient id="goldRibbon" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#fff2bd"/>
+            <stop offset=".35" stop-color="#d99e42"/>
+            <stop offset=".7" stop-color="#ffe3a0"/>
+            <stop offset="1" stop-color="#a66a25"/>
+          </linearGradient>
+          <radialGradient id="goldOrnament" cx="32%" cy="25%" r="75%">
+            <stop stop-color="#fff9d9"/>
+            <stop offset=".25" stop-color="#ffe9a0"/>
+            <stop offset=".63" stop-color="#d99c3f"/>
+            <stop offset="1" stop-color="#78421c"/>
+          </radialGradient>
+          <radialGradient id="redOrnament" cx="30%" cy="23%" r="75%">
+            <stop stop-color="#ffe0d2"/>
+            <stop offset=".22" stop-color="#f17b77"/>
+            <stop offset=".65" stop-color="#b52f49"/>
+            <stop offset="1" stop-color="#591b33"/>
+          </radialGradient>
+          <radialGradient id="blueOrnament" cx="30%" cy="25%" r="75%">
+            <stop stop-color="#d4f4ff"/>
+            <stop offset=".25" stop-color="#68c7ed"/>
+            <stop offset=".68" stop-color="#1674a6"/>
+            <stop offset="1" stop-color="#07314e"/>
+          </radialGradient>
+          <radialGradient id="whiteOrnament" cx="30%" cy="25%" r="75%">
+            <stop stop-color="#fff"/>
+            <stop offset=".45" stop-color="#e5edf2"/>
+            <stop offset="1" stop-color="#7a92a4"/>
+          </radialGradient>
+          <filter id="treeShadow" x="-30%" y="-20%" width="160%" height="160%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/>
+            <feOffset dy="9" result="off"/>
+            <feComponentTransfer>
+              <feFuncA type="linear" slope=".34"/>
+            </feComponentTransfer>
+            <feMerge>
+              <feMergeNode/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <filter id="starGlow">
+            <feGaussianBlur stdDeviation="5" result="b"/>
+            <feMerge>
+              <feMergeNode in="b"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <filter id="lightGlow">
+            <feGaussianBlur stdDeviation="3.5" result="b"/>
+            <feMerge>
+              <feMergeNode in="b"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <g id="snowCap" fill="#edf7f0" opacity=".9">
+            <path d="M0 0c18 8 35 7 51-1-9 12-25 17-40 13-7-2-10-6-11-12z"/>
+            <path d="M9 7c5 3 10 3 15 1-4 7-13 8-18 3z" opacity=".7"/>
+          </g>
         </defs>
-        <ellipse cx="200" cy="370" rx="110" ry="10" fill="#020812" opacity=".5"/>
-        <path d="M178 303h44l9 68h-62z" fill="url(#wood)"/>
-        <path d="M200 22c-16 29-29 51-45 70l19-4-34 34 23-5-42 39 31-5-49 45 39-5-58 48 59-12-18 31c47 24 107 24 150 0l-18-31 59 12-58-48 39 5-49-45 31 5-42-39 23 5-34-34 19 4c-16-19-29-41-45-70z" fill="url(#green1)" stroke="#073c30" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M200 35c-12 30-24 50-38 72l25-8-47 51 30-7-53 54 39-8-53 57 55-14-13 29c34 15 77 15 110 0l-13-29 55 14-53-57 39 8-53-54 30 7-47-51 25 8c-14-22-26-42-38-72z" fill="url(#green2)" opacity=".45"/>
-        <g fill="none" stroke="#a6d69a" stroke-width="2" stroke-linecap="round" opacity=".55">
-          <path d="M189 75l-20 19m43-13 17 20M163 126l-28 25m57-20 22 19M139 184l-35 27m67-21 28 17M119 240l-29 23m66-17 27 16M226 113l25 21m-4 42 32 22m-41 47 30 19"/>
+
+        <ellipse cx="260" cy="570" rx="178" ry="19" fill="#020912" opacity=".5"/>
+
+        <!-- tronco -->
+        <path d="M230 447h60l14 116h-88z" fill="url(#trunk)" stroke="#3c251d" stroke-width="3"/>
+        <path d="M251 456l-5 98m22-98 8 97" stroke="#d39a62" stroke-width="3" opacity=".36"/>
+
+        <!-- silueta profunda del árbol -->
+        <g filter="url(#treeShadow)">
+          <path d="M260 27c-19 31-34 59-48 86l-33 39 28-7-60 63 38-9-76 73 49-8-76 77 65-12-62 67c44 23 98 35 175 35 77 0 131-12 175-35l-62-67 65 12-76-77 49 8-76-73 38 9-60-63 28 7-33-39c-14-27-29-55-48-86z" fill="url(#pineBase)"/>
+          <path d="M260 54c-22 41-43 72-70 99l33-7c-28 34-59 62-95 91l46-8c-31 35-62 62-105 91l60-10c-23 28-44 47-69 67 75 42 192 47 300 0-25-20-46-39-69-67l60 10c-43-29-74-56-105-91l46 8c-36-29-67-57-95-91l33 7c-27-27-48-58-70-99z" fill="url(#pineLight)" opacity=".56"/>
+          <path d="M260 86c-26 37-48 65-77 93l39-9c-41 37-77 65-124 95l53-6c-30 32-56 55-91 82 64 29 132 39 200 39s136-10 200-39c-35-27-61-50-91-82l53 6c-47-30-83-58-124-95l39 9c-29-28-51-56-77-93z" fill="url(#pineDark)" opacity=".55"/>
         </g>
-        <path d="M164 111c39 14 78 25 88 49 10 23-30 33-91 44-49 9-52 35-13 51 42 17 91 18 116 40" fill="none" stroke="#f6d990" stroke-width="2.2" opacity=".9"/>
-        <path d="M200 3l7 17 18 1-14 12 5 18-16-10-16 10 5-18-14-12 18-1z" fill="#ffe7a3" stroke="#fff5cd" stroke-width="1.5" filter="url(#glow)"/>
-        <g stroke="#f6e4ba" stroke-width="1">
-          <circle cx="183" cy="111" r="8" fill="url(#redBall)"/><circle cx="228" cy="144" r="8" fill="url(#goldBall)"/><circle cx="147" cy="177" r="9" fill="url(#goldBall)"/><circle cx="264" cy="190" r="9" fill="url(#redBall)"/><circle cx="205" cy="211" r="8" fill="url(#goldBall)"/><circle cx="112" cy="251" r="9" fill="url(#redBall)"/><circle cx="174" cy="259" r="8" fill="url(#goldBall)"/><circle cx="243" cy="260" r="9" fill="url(#redBall)"/><circle cx="291" cy="250" r="8" fill="url(#goldBall)"/>
+
+        <!-- ramas individuales -->
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke="#51a878" stroke-width="4" opacity=".62">
+            <path d="M258 70l-24 20-24 6m31-11-15-21m-2 27-28 2m66-1 26 20 31 5m-29-14 17-20m12 34 29 5"/>
+            <path d="M222 131l-41 15-30 28m43-20-16-25m4 35-42 9m128-39 42 19 36 28m-37-18 20-28m0 46 47 10"/>
+            <path d="M186 204l-57 24-39 38m51-27-24-32m5 53-57 11m204-70 56 24 44 37m-46-24 22-34m2 59 61 12"/>
+            <path d="M151 286l-57 27-38 40m56-32-28-29m8 64-67 8m333-78 57 27 38 40m-56-32 28-29m-8 64 67 8"/>
+            <path d="M128 369l-47 22-36 31m53-27-25-25m8 49-48 5m345-55 47 22 36 31m-53-27 25-25m-8 49 48 5"/>
+          </g>
+          <g stroke="#0a3c31" stroke-width="5" opacity=".55">
+            <path d="M258 97l-35 14-26 25m26-17-12-24m16 29-32 2m80-29 35 14 26 25m-26-17 12-24m-16 29 32 2"/>
+            <path d="M207 166l-48 17-34 30m37-20-18-29m5 48-46 8m226-54 48 17 34 30m-37-20 18-29m-5 48 46 8"/>
+            <path d="M166 247l-55 22-38 32m43-24-21-30m7 53-57 9m430-62 55 22 38 32m-43-24 21-30m-7 53 57 9"/>
+            <path d="M142 333l-61 26-37 35m54-28-26-30m7 62-65 9m492-74 61 26 37 35m-54-28 26-30m-7 62 65 9"/>
+          </g>
+          <g stroke="#8acb9f" stroke-width="2" opacity=".34">
+            <path d="M248 90l-14 12m-5-22-14 11m67 7 15 12m-5-25 17 12M194 153l-21 17m-3-29-22 18m121-7 22 16m5-27 22 18M147 225l-30 24m-5-34-29 26m242-16 30 24m5-34 29 26M116 315l-29 20m-4-31-30 22m414-11 29 20m4-31 30 22"/>
+          </g>
         </g>
-        <g filter="url(#glow)">
-          <circle class="bulb" cx="170" cy="108" r="3.2" fill="#fff0a5"/><circle class="bulb" cx="251" cy="151" r="3.3" fill="#b8f2dc"/><circle class="bulb" cx="132" cy="193" r="3.4" fill="#ffbd9f"/><circle class="bulb" cx="282" cy="208" r="3.4" fill="#fff0a5"/><circle class="bulb" cx="163" cy="234" r="3.4" fill="#b8f2dc"/><circle class="bulb" cx="231" cy="247" r="3.4" fill="#ffbd9f"/><circle class="bulb" cx="280" cy="275" r="3.4" fill="#fff0a5"/><circle class="bulb" cx="141" cy="276" r="3.4" fill="#b8f2dc"/>
+
+        <!-- nieve sobre las ramas -->
+        <g fill="none" stroke="#eaf7f2" stroke-width="5" stroke-linecap="round" opacity=".82">
+          <path d="M220 102q18 7 35-2m-88 58q26 9 52-3m78 9q24 12 47 3M123 233q27 10 52-4m130 3q29 13 57 1M93 323q31 12 60-3m217 0q31 13 60 1M126 405q44 13 82-4m104 4q43 14 83-3"/>
         </g>
-        <g>
-          <rect x="82" y="329" width="66" height="42" rx="3" fill="#a84053"/><rect x="108" y="329" width="12" height="42" fill="#f4d48c"/><rect x="76" y="322" width="78" height="12" rx="3" fill="#c95865"/><path d="M114 323c-22-21-29-2-4 8 24-10 17-29 4-8z" fill="none" stroke="#f4d48c" stroke-width="4"/>
-          <rect x="263" y="339" width="58" height="32" rx="3" fill="#315f83"/><rect x="286" y="339" width="11" height="32" fill="#f4d48c"/><rect x="257" y="332" width="70" height="11" rx="3" fill="#4b7fa3"/><path d="M292 333c-18-17-23-2-3 8 20-8 15-25 3-8z" fill="none" stroke="#f4d48c" stroke-width="4"/>
+        <g fill="#f5fbff" opacity=".78">
+          <circle cx="197" cy="154" r="3"/>
+          <circle cx="321" cy="168" r="3.5"/>
+          <circle cx="114" cy="238" r="3"/>
+          <circle cx="405" cy="251" r="3"/>
+          <circle cx="87" cy="329" r="3.5"/>
+          <circle cx="433" cy="335" r="3"/>
+          <circle cx="168" cy="407" r="3"/>
+          <circle cx="353" cy="409" r="3.5"/>
+        </g>
+
+        <!-- guirnalda dorada -->
+        <path d="M246 103c52 17 84 32 83 54-2 22-70 33-141 48-72 16-98 32-79 52 25 27 113 24 173 42 66 20 82 39 51 56-38 21-143 16-202 30-37 9-45 19-22 32" fill="none" stroke="#71451d" stroke-width="8" opacity=".55"/>
+        <path d="M246 100c52 17 84 32 83 54-2 22-70 33-141 48-72 16-98 32-79 52 25 27 113 24 173 42 66 20 82 39 51 56-38 21-143 16-202 30-37 9-45 19-22 32" fill="none" stroke="url(#goldRibbon)" stroke-width="4.5"/>
+        <path d="M246 98c52 17 84 32 83 54-2 22-70 33-141 48-72 16-98 32-79 52 25 27 113 24 173 42 66 20 82 39 51 56-38 21-143 16-202 30-37 9-45 19-22 32" fill="none" stroke="#fff2bd" stroke-width="1.1" opacity=".8"/>
+
+        <!-- estrella -->
+        <g filter="url(#starGlow)">
+          <path d="M260 3l12 26 29 3-22 19 7 29-26-15-26 15 7-29-22-19 29-3z" fill="#ffe8a6" stroke="#fff7d3" stroke-width="2"/>
+          <circle cx="260" cy="43" r="8" fill="#fff8d8" opacity=".8"/>
+        </g>
+
+        <!-- esferas decorativas -->
+        <g stroke="#f8e7bb" stroke-width="1.6">
+          <path d="M184 183v-8q0-6 6-6t6 6v5" fill="none"/>
+          <circle cx="190" cy="191" r="12" fill="url(#redOrnament)"/>
+          <path d="M310 194v-7q0-6 6-6t6 6v6" fill="none"/>
+          <circle cx="316" cy="203" r="13" fill="url(#goldOrnament)"/>
+          <path d="M126 270v-6q0-6 6-6t6 6v5" fill="none"/>
+          <circle cx="132" cy="279" r="14" fill="url(#blueOrnament)"/>
+          <path d="M378 284v-7q0-6 6-6t6 6v6" fill="none"/>
+          <circle cx="384" cy="294" r="14" fill="url(#redOrnament)"/>
+          <path d="M211 293v-6q0-6 6-6t6 6v5" fill="none"/>
+          <circle cx="217" cy="303" r="12" fill="url(#goldOrnament)"/>
+          <path d="M291 340v-7q0-6 6-6t6 6v6" fill="none"/>
+          <circle cx="297" cy="350" r="15" fill="url(#blueOrnament)"/>
+          <path d="M91 362v-6q0-6 6-6t6 6v5" fill="none"/>
+          <circle cx="97" cy="372" r="13" fill="url(#goldOrnament)"/>
+          <path d="M420 381v-6q0-6 6-6t6 6v5" fill="none"/>
+          <circle cx="426" cy="391" r="13" fill="url(#redOrnament)"/>
+          <path d="M179 395v-6q0-6 6-6t6 6v5" fill="none"/>
+          <circle cx="185" cy="405" r="14" fill="url(#redOrnament)"/>
+          <path d="M345 423v-6q0-6 6-6t6 6v5" fill="none"/>
+          <circle cx="351" cy="433" r="13" fill="url(#goldOrnament)"/>
+          <path d="M245 445v-6q0-6 6-6t6 6v5" fill="none"/>
+          <circle cx="251" cy="455" r="14" fill="url(#blueOrnament)"/>
+        </g>
+        <g fill="#fff" opacity=".82">
+          <circle cx="185" cy="187" r="3"/>
+          <circle cx="311" cy="199" r="3.2"/>
+          <circle cx="127" cy="275" r="3"/>
+          <circle cx="379" cy="290" r="3"/>
+          <circle cx="212" cy="299" r="2.8"/>
+          <circle cx="292" cy="346" r="3.2"/>
+          <circle cx="92" cy="368" r="3"/>
+          <circle cx="421" cy="387" r="3"/>
+          <circle cx="180" cy="401" r="3"/>
+          <circle cx="346" cy="429" r="3"/>
+          <circle cx="246" cy="451" r="3"/>
+        </g>
+
+        <!-- luces de colores -->
+        <g filter="url(#lightGlow)">
+          <circle class="tree-light" cx="259" cy="115" r="4.3" fill="#fff0a5" style="color:#fff0a5"/>
+          <circle class="tree-light" cx="214" cy="145" r="4" fill="#ff9da9" style="color:#ff9da9"/>
+          <circle class="tree-light" cx="338" cy="164" r="4" fill="#b5f5e1" style="color:#b5f5e1"/>
+          <circle class="tree-light" cx="161" cy="215" r="4" fill="#fff0a5" style="color:#fff0a5"/>
+          <circle class="tree-light" cx="275" cy="226" r="4" fill="#ff9da9" style="color:#ff9da9"/>
+          <circle class="tree-light" cx="369" cy="250" r="4" fill="#9edcff" style="color:#9edcff"/>
+          <circle class="tree-light" cx="99" cy="299" r="4" fill="#b5f5e1" style="color:#b5f5e1"/>
+          <circle class="tree-light" cx="201" cy="264" r="4" fill="#fff0a5" style="color:#fff0a5"/>
+          <circle class="tree-light" cx="323" cy="307" r="4" fill="#ff9da9" style="color:#ff9da9"/>
+          <circle class="tree-light" cx="151" cy="350" r="4" fill="#9edcff" style="color:#9edcff"/>
+          <circle class="tree-light" cx="244" cy="367" r="4" fill="#fff0a5" style="color:#fff0a5"/>
+          <circle class="tree-light" cx="390" cy="365" r="4" fill="#b5f5e1" style="color:#b5f5e1"/>
+          <circle class="tree-light" cx="115" cy="412" r="4" fill="#ff9da9" style="color:#ff9da9"/>
+          <circle class="tree-light" cx="284" cy="414" r="4" fill="#fff0a5" style="color:#fff0a5"/>
+          <circle class="tree-light" cx="365" cy="455" r="4" fill="#9edcff" style="color:#9edcff"/>
+        </g>
+
+        <!-- regalos -->
+        <g stroke="#f7e1aa" stroke-width="2">
+          <g transform="translate(82 489)">
+            <rect x="0" y="23" width="105" height="67" rx="5" fill="#a6334b"/>
+            <rect x="43" y="23" width="18" height="67" fill="#f1cf83"/>
+            <rect x="-7" y="12" width="119" height="17" rx="4" fill="#ce5262"/>
+            <path d="M52 14C17-17 8 14 52 24C94-3 79-19 52 14z" fill="none" stroke="#f8d994" stroke-width="5"/>
+            <path d="M52 26v-11" stroke="#fff1bc" stroke-width="3"/>
+          </g>
+          <g transform="translate(321 500)">
+            <rect x="0" y="22" width="92" height="60" rx="5" fill="#285f85"/>
+            <rect x="38" y="22" width="16" height="60" fill="#e9cb7d"/>
+            <rect x="-6" y="12" width="104" height="16" rx="4" fill="#407da5"/>
+            <path d="M46 14C17-12 8 12 46 23C83-2 72-15 46 14z" fill="none" stroke="#f8d994" stroke-width="5"/>
+          </g>
+          <g transform="translate(205 523)">
+            <rect x="0" y="17" width="89" height="49" rx="4" fill="#b78337"/>
+            <rect x="36" y="17" width="15" height="49" fill="#f8e6b1"/>
+            <rect x="-5" y="8" width="99" height="14" rx="3" fill="#d4a54d"/>
+            <path d="M43 9C15-13 8 7 43 17C76-5 67-16 43 9z" fill="none" stroke="#fff0bd" stroke-width="4"/>
+          </g>
         </g>
       </svg>
     </div>
@@ -230,10 +498,18 @@
       ¡Que el próximo año venga lleno de nuevas oportunidades, salud y muchas bendiciones! ❤️
     </p>
 
+    <!-- FIRMA B Y A -->
     <section class="signature-block" aria-label="Firma B y A">
       <p class="signature-label">Con cariño</p>
       <svg class="signature" viewBox="0 0 300 245" role="img" aria-label="Firma artística de B y A entrelazadas">
-        <defs><linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#79ddff"/><stop offset=".38" stop-color="#168df0"/><stop offset=".72" stop-color="#0065d2"/><stop offset="1" stop-color="#42b8ff"/></linearGradient></defs>
+        <defs>
+          <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#79ddff"/>
+            <stop offset=".38" stop-color="#168df0"/>
+            <stop offset=".72" stop-color="#0065d2"/>
+            <stop offset="1" stop-color="#42b8ff"/>
+          </linearGradient>
+        </defs>
         <g class="shadow">
           <path d="M58 205 C60 173 76 143 94 116 C109 94 126 93 138 109 C151 128 137 158 111 164 C87 170 70 151 80 132 C96 105 133 111 166 139 C183 154 199 165 217 174"/>
           <path d="M119 216 C119 169 129 99 156 39 C164 20 177 10 184 17 C192 25 180 62 173 91 C162 139 153 190 174 205 C192 218 220 201 237 177 C258 148 266 104 253 78 C242 56 223 66 205 91 C188 115 174 136 150 130 C129 124 119 114 107 101"/>
@@ -244,42 +520,36 @@
           <path d="M119 216 C119 169 129 99 156 39 C164 20 177 10 184 17 C192 25 180 62 173 91 C162 139 153 190 174 205 C192 218 220 201 237 177 C258 148 266 104 253 78 C242 56 223 66 205 91 C188 115 174 136 150 130 C129 124 119 114 107 101"/>
           <path d="M116 127 C144 119 177 120 205 132"/>
         </g>
-        <g class="shine"><path d="M61 202 C65 174 82 145 99 120 C110 104 124 101 132 111"/><path d="M122 209 C124 164 137 91 162 39 C168 26 176 18 181 19"/><path d="M179 201 C199 209 225 187 241 160 C254 137 260 105 251 83"/></g>
+        <g class="shine">
+          <path d="M61 202 C65 174 82 145 99 120 C110 104 124 101 132 111"/>
+          <path d="M122 209 C124 164 137 91 162 39 C168 26 176 18 181 19"/>
+          <path d="M179 201 C199 209 225 187 241 160 C254 137 260 105 251 83"/>
+        </g>
       </svg>
       <p class="signature-caption">B &amp; A</p>
     </section>
 
+    <!-- CANCIÓN CANTADA INTEGRADA, SIN BOTÓN DE MÚSICA -->
     <section class="song-card" aria-labelledby="song-title">
-      <h2 id="song-title">❄ Una Navidad para compartir ❄</h2>
-      <p class="song-note">Canción original · melodía navideña instrumental y letra en español</p>
-      <div class="lyrics">
-        <p>
-          Ya las estrellas brillan, la noche tiene color,<br>
-          se encienden las ventanitas y se llena el mundo de amor.<br>
-          Que suenen hoy las campanas, que venga la felicidad,<br>
-          abramos nuestros corazones, ¡llegó la Navidad!
-        </p>
-        <p class="chorus">
-          Feliz Navidad, que haya paz en cada hogar,<br>
-          abrazos y esperanza, mil razones para soñar.<br>
-          Feliz Navidad, que la alegría pueda estar<br>
-          con todos los que queremos, hoy y siempre, en cada lugar.
-        </p>
-        <p>
-          Y cuando llegue otro año, que traiga luz al caminar,<br>
-          salud, cariño y sueños nuevos que podamos alcanzar.<br>
-          Que nunca falte una mano, ni una sonrisa que brindar,<br>
-          unidos en esta vida, tenemos mucho que celebrar.
-        </p>
+      <h2 id="song-title">❄ Noche de Paz ❄</h2>
+      <p class="song-note">Villancico cantado · Una melodía clásica para acompañar esta felicitación</p>
+      <div class="video-frame">
+        <iframe
+          id="christmasSong"
+          src="https://www.youtube.com/embed/1zNKFPGIFxU?autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=1&amp;rel=0&amp;modestbranding=1&amp;enablejsapi=1"
+          title="Athenas - Noche de Paz - Música de Navidad"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
       </div>
+      <p class="music-note" id="musicNote">La canción intenta comenzar automáticamente. Si no se escucha, toca una vez cualquier parte de la página para activar el sonido. 🎶</p>
     </section>
 
     <div class="actions">
       <button id="fireworksButton" type="button">🎆 ¡Ver fuegos artificiales!</button>
-      <button id="musicButton" type="button">♫ Reproducir canción</button>
-      <button id="lyricsButton" type="button">🔊 Escuchar la letra</button>
     </div>
-    <p class="hint" id="hint" aria-live="polite">Pulsa los botones para encender la magia navideña ✨</p>
+    <p class="hint" id="hint" aria-live="polite">Pulsa el botón y mira cómo los fuegos forman FELIZ NAVIDAD ✨</p>
     <p class="footer">Que la magia de la Navidad los acompañe siempre</p>
   </main>
 
@@ -288,6 +558,7 @@
     const snowCanvas = document.getElementById('snow');
     const snowCtx = snowCanvas.getContext('2d');
     let flakes = [];
+
     function resizeSnow() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       snowCanvas.width = Math.floor(innerWidth * dpr);
@@ -295,38 +566,81 @@
       snowCanvas.style.width = innerWidth + 'px';
       snowCanvas.style.height = innerHeight + 'px';
       snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      flakes = Array.from({ length: Math.min(115, Math.floor(innerWidth / 5)) }, () => ({
+
+      flakes = Array.from({
+        length: Math.min(125, Math.floor(innerWidth / 4.5))
+      }, () => ({
         x: Math.random() * innerWidth,
         y: Math.random() * innerHeight,
-        r: .8 + Math.random() * 2.3,
-        speed: .55 + Math.random() * 1.55,
+        r: .8 + Math.random() * 2.5,
+        speed: .55 + Math.random() * 1.65,
         drift: -.45 + Math.random() * .9,
         alpha: .35 + Math.random() * .6
       }));
     }
+
     function drawSnow() {
       snowCtx.clearRect(0, 0, innerWidth, innerHeight);
+
       for (const f of flakes) {
         snowCtx.beginPath();
         snowCtx.fillStyle = `rgba(255,255,255,${f.alpha})`;
         snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         snowCtx.fill();
+
         f.y += f.speed;
         f.x += f.drift + Math.sin(f.y / 45) * .25;
-        if (f.y > innerHeight + 6) { f.y = -8; f.x = Math.random() * innerWidth; }
+
+        if (f.y > innerHeight + 6) {
+          f.y = -8;
+          f.x = Math.random() * innerWidth;
+        }
         if (f.x < -8) f.x = innerWidth + 5;
         if (f.x > innerWidth + 8) f.x = -5;
       }
+
       requestAnimationFrame(drawSnow);
     }
+
     window.addEventListener('resize', resizeSnow);
     resizeSnow();
     drawSnow();
 
-    // FUEGOS ARTIFICIALES QUE SE CONVIERTEN EN LAS LETRAS FELIZ NAVIDAD.
+    // ACTIVA EL AUDIO DEL VIDEO CON EL PRIMER TOQUE EN CUALQUIER PARTE.
+    // El navegador puede bloquear audio automático; el video empieza en silencio.
+    const songFrame = document.getElementById('christmasSong');
+    const musicNote = document.getElementById('musicNote');
+    let soundActivated = false;
+
+    function activateSongSound() {
+      if (soundActivated) return;
+
+      soundActivated = true;
+      const origin = 'https://www.youtube.com';
+
+      const commands = [
+        { event: 'command', func: 'unMute', args: [] },
+        { event: 'command', func: 'setVolume', args: [85] },
+        { event: 'command', func: 'playVideo', args: [] }
+      ];
+
+      commands.forEach(command => {
+        songFrame.contentWindow.postMessage(JSON.stringify(command), origin);
+      });
+
+      musicNote.textContent = '¡Que suene la Navidad! 🎶';
+      window.removeEventListener('pointerdown', activateSongSound);
+      window.removeEventListener('keydown', activateSongSound);
+    }
+
+    window.addEventListener('pointerdown', activateSongSound, { once: true });
+    window.addEventListener('keydown', activateSongSound, { once: true });
+
+    // FUEGOS ARTIFICIALES QUE FORMAN LAS LETRAS FELIZ NAVIDAD.
     const fireCanvas = document.getElementById('fireworks');
     const fctx = fireCanvas.getContext('2d');
     const hint = document.getElementById('hint');
+
     let particles = [];
     let fireworksActive = false;
     let animationFrame = null;
@@ -341,6 +655,7 @@
       fireCanvas.style.height = innerHeight + 'px';
       fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+
     window.addEventListener('resize', resizeFireworks);
     resizeFireworks();
 
@@ -349,29 +664,39 @@
       const octx = off.getContext('2d');
       const w = Math.min(innerWidth - 28, 900);
       const h = Math.min(210, Math.max(125, innerHeight * .23));
+
       off.width = Math.floor(w);
       off.height = Math.floor(h);
+
       let fontSize = Math.min(92, w / 8.1, h * .43);
+
       octx.fillStyle = '#fff';
       octx.textAlign = 'center';
       octx.textBaseline = 'middle';
       octx.font = `900 ${fontSize}px Arial, sans-serif`;
+
       while (octx.measureText('FELIZ NAVIDAD').width > w - 10 && fontSize > 20) {
         fontSize -= 2;
         octx.font = `900 ${fontSize}px Arial, sans-serif`;
       }
+
       octx.fillText('FELIZ NAVIDAD', w / 2, h / 2);
+
       const data = octx.getImageData(0, 0, off.width, off.height).data;
       const points = [];
       const step = innerWidth < 500 ? 4 : 5;
+
       for (let y = 0; y < off.height; y += step) {
         for (let x = 0; x < off.width; x += step) {
-          if (data[(y * off.width + x) * 4 + 3] > 120) points.push({
-            x: (innerWidth - w) / 2 + x,
-            y: innerHeight * .49 - h / 2 + y
-          });
+          if (data[(y * off.width + x) * 4 + 3] > 120) {
+            points.push({
+              x: (innerWidth - w) / 2 + x,
+              y: innerHeight * .49 - h / 2 + y
+            });
+          }
         }
       }
+
       return points;
     }
 
@@ -379,30 +704,49 @@
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = 1.2 + Math.random() * 4.6;
+
         particles.push({
-          x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-          tx: null, ty: null, color, life: 1, decay: .006 + Math.random() * .009,
-          size: 1 + Math.random() * 2.4, drag: .984, gravity: .026 + Math.random() * .025
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          tx: null,
+          ty: null,
+          color,
+          life: 1,
+          decay: .006 + Math.random() * .009,
+          size: 1 + Math.random() * 2.4,
+          drag: .984,
+          gravity: .026 + Math.random() * .025
         });
       }
     }
 
     function launchFireworks() {
-      if (fireworksActive) {
-        particles = [];
-      }
       fireworksActive = true;
       textTargets = createTextTargets();
       particles = [];
       textStartedAt = performance.now() + 1450;
-      const colors = ['#ffe7a3', '#79ddff', '#ff8fb2', '#a8ffcf', '#ffffff', '#bba5ff'];
+
+      const colors = [
+        '#ffe7a3', '#79ddff', '#ff8fb2',
+        '#a8ffcf', '#ffffff', '#bba5ff'
+      ];
+
       burst(innerWidth * .2, innerHeight * .28, colors[0], 65);
       burst(innerWidth * .78, innerHeight * .24, colors[1], 65);
       burst(innerWidth * .5, innerHeight * .17, colors[2], 75);
-      // Pequeñas explosiones adicionales mientras se dibuja el saludo.
-      setTimeout(() => { if (fireworksActive) burst(innerWidth * .34, innerHeight * .34, '#a8ffcf', 45); }, 500);
-      setTimeout(() => { if (fireworksActive) burst(innerWidth * .68, innerHeight * .35, '#bba5ff', 45); }, 850);
+
+      setTimeout(() => {
+        if (fireworksActive) burst(innerWidth * .34, innerHeight * .34, '#a8ffcf', 45);
+      }, 500);
+
+      setTimeout(() => {
+        if (fireworksActive) burst(innerWidth * .68, innerHeight * .35, '#bba5ff', 45);
+      }, 850);
+
       hint.textContent = '¡Mira cómo los fuegos artificiales forman tu saludo! 🎆';
+
       if (animationFrame) cancelAnimationFrame(animationFrame);
       animateFireworks();
     }
@@ -410,32 +754,52 @@
     function animateFireworks() {
       fctx.clearRect(0, 0, innerWidth, innerHeight);
       const now = performance.now();
+
       if (now >= textStartedAt && textTargets.length) {
         const needed = Math.min(textTargets.length, 950);
-        // Se escogen puntos distribuidos por toda la frase para dibujar letras legibles.
         const stride = Math.max(1, Math.floor(textTargets.length / needed));
-        const chosen = textTargets.filter((_, i) => i % stride === 0).slice(0, 950);
+        const chosen = textTargets
+          .filter((_, i) => i % stride === 0)
+          .slice(0, 950);
+
         while (particles.length < chosen.length) {
           const target = chosen[particles.length];
-          const originX = Math.random() * innerWidth;
-          const originY = innerHeight + Math.random() * 100;
-          particles.push({ x: originX, y: originY, vx: (Math.random() - .5) * 3,
-            vy: -2 - Math.random() * 3, tx: target.x, ty: target.y,
-            color: ['#ffe7a3','#79ddff','#ffffff','#ff9db7'][Math.floor(Math.random()*4)],
-            life: 1, size: 1.4 + Math.random() * 1.1, formed: true });
+
+          particles.push({
+            x: Math.random() * innerWidth,
+            y: innerHeight + Math.random() * 100,
+            vx: (Math.random() - .5) * 3,
+            vy: -2 - Math.random() * 3,
+            tx: target.x,
+            ty: target.y,
+            color: ['#ffe7a3','#79ddff','#ffffff','#ff9db7'][
+              Math.floor(Math.random() * 4)
+            ],
+            life: 1,
+            size: 1.4 + Math.random() * 1.1,
+            formed: true
+          });
         }
+
         for (let i = 0; i < chosen.length; i++) {
           const p = particles[i];
-          if (p && p.tx == null) { p.tx = chosen[i].x; p.ty = chosen[i].y; p.formed = true; }
+          if (p && p.tx == null) {
+            p.tx = chosen[i].x;
+            p.ty = chosen[i].y;
+            p.formed = true;
+          }
         }
       }
 
       const remaining = [];
+
       for (const p of particles) {
         if (p.formed) {
           p.x += (p.tx - p.x) * .085;
           p.y += (p.ty - p.y) * .085;
-          p.life = now < textStartedAt + 5200 ? 1 : Math.max(0, p.life - .009);
+          p.life = now < textStartedAt + 5200
+            ? 1
+            : Math.max(0, p.life - .009);
         } else {
           p.vx *= p.drag;
           p.vy = p.vy * p.drag + p.gravity;
@@ -443,6 +807,7 @@
           p.y += p.vy;
           p.life -= p.decay;
         }
+
         if (p.life > 0 && p.x > -20 && p.x < innerWidth + 20 && p.y < innerHeight + 30) {
           fctx.globalAlpha = Math.min(1, p.life);
           fctx.fillStyle = p.color;
@@ -454,6 +819,7 @@
           remaining.push(p);
         }
       }
+
       fctx.globalAlpha = 1;
       fctx.shadowBlur = 0;
       particles = remaining;
@@ -466,91 +832,8 @@
         hint.textContent = '¡Feliz Navidad y un próspero Año Nuevo! ❤️';
       }
     }
+
     document.getElementById('fireworksButton').addEventListener('click', launchFireworks);
-
-    // CANCIÓN ORIGINAL: melodía instrumental con Web Audio (no usa archivos externos).
-    // La letra es original y se muestra completa en la tarjeta de la página.
-    let audioCtx = null;
-    let musicTimer = null;
-    let musicOn = false;
-    let noteIndex = 0;
-    const melody = [
-      523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 698.46, 783.99,
-      880.00, 783.99, 698.46, 659.25, 587.33, 523.25, 587.33, 659.25,
-      698.46, 783.99, 880.00, 987.77, 880.00, 783.99, 698.46, 659.25,
-      587.33, 659.25, 698.46, 783.99, 659.25, 587.33, 523.25, 523.25
-    ];
-
-    function playTone(freq, duration = .48, volume = .075, type = 'sine') {
-      if (!audioCtx) return;
-      const t = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, t);
-      gain.gain.setValueAtTime(.0001, t);
-      gain.gain.exponentialRampToValueAtTime(volume, t + .025);
-      gain.gain.exponentialRampToValueAtTime(.0001, t + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(t);
-      osc.stop(t + duration + .03);
-    }
-
-    async function startMusic() {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) {
-        hint.textContent = 'Tu navegador no permite reproducir esta melodía.';
-        return;
-      }
-      audioCtx = audioCtx || new AudioContextClass();
-      if (audioCtx.state === 'suspended') await audioCtx.resume();
-      musicOn = true;
-      document.getElementById('musicButton').textContent = 'Ⅱ Pausar canción';
-      playTone(melody[noteIndex % melody.length], .55, .075, 'sine');
-      noteIndex++;
-      musicTimer = setInterval(() => {
-        const note = melody[noteIndex % melody.length];
-        playTone(note, .5, .075, 'sine');
-        // Nota suave de acompañamiento, como campanita.
-        if (noteIndex % 4 === 0) playTone(note / 2, .8, .025, 'triangle');
-        noteIndex++;
-      }, 510);
-      hint.textContent = 'Sonando: “Una Navidad para compartir” 🎶';
-    }
-
-    function stopMusic() {
-      musicOn = false;
-      clearInterval(musicTimer);
-      musicTimer = null;
-      document.getElementById('musicButton').textContent = '♫ Reproducir canción';
-      hint.textContent = 'La melodía está en pausa.';
-    }
-
-    document.getElementById('musicButton').addEventListener('click', async () => {
-      if (musicOn) stopMusic();
-      else await startMusic();
-    });
-
-    // El navegador lee la letra en español si tiene síntesis de voz disponible.
-    document.getElementById('lyricsButton').addEventListener('click', () => {
-      if (!('speechSynthesis' in window)) {
-        hint.textContent = 'Este navegador no ofrece lectura de voz. La letra completa está escrita arriba.';
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const lyrics = [
-        'Ya las estrellas brillan, la noche tiene color. Se encienden las ventanitas y se llena el mundo de amor. Que suenen hoy las campanas, que venga la felicidad. Abramos nuestros corazones, llegó la Navidad.',
-        'Feliz Navidad, que haya paz en cada hogar. Abrazos y esperanza, mil razones para soñar. Feliz Navidad, que la alegría pueda estar con todos los que queremos, hoy y siempre, en cada lugar.',
-        'Y cuando llegue otro año, que traiga luz al caminar. Salud, cariño y sueños nuevos que podamos alcanzar. Que nunca falte una mano, ni una sonrisa que brindar. Unidos en esta vida, tenemos mucho que celebrar.'
-      ].join(' ');
-      const utterance = new SpeechSynthesisUtterance(lyrics);
-      utterance.lang = 'es';
-      utterance.rate = .88;
-      utterance.pitch = 1.08;
-      window.speechSynthesis.speak(utterance);
-      hint.textContent = 'El dispositivo está leyendo la letra en voz alta. 🔊';
-    });
   </script>
 </body>
 </html>
