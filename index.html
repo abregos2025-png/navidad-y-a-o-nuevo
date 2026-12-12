@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07152b">
+  <title>Feliz Navidad | B &amp; A</title>
+  <style>
+    :root {
+      --gold: #f8dfa0;
+      --cream: #fff8eb;
+      --blue: #168df0;
+      --night: #07152b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--cream);
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 65%, rgba(24, 105, 82, .25), transparent 42%),
+        radial-gradient(ellipse at 50% 0%, #1b3a61 0%, transparent 54%),
+        linear-gradient(160deg, #040b18, var(--night) 58%, #0a2038);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .55;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, #fff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 78% 14%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 88% 43%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 22% 57%, #fff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 67% 68%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 39% 31%, #fff 98%, transparent);
+    }
+    #snow, #fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #snow { z-index: 1; }
+    #fireworks { z-index: 5; }
+    .page {
+      position: relative;
+      z-index: 2;
+      width: min(100% - 30px, 760px);
+      margin: 0 auto;
+      padding: 38px 0 36px;
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #d8c9a9;
+      font: .72rem/1.6 Arial, sans-serif;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      color: var(--gold);
+      font-size: clamp(2.45rem, 10vw, 5.2rem);
+      font-weight: 400;
+      line-height: 1.07;
+      letter-spacing: .025em;
+      text-shadow: 0 0 15px rgba(255, 215, 142, .34), 0 0 36px rgba(255, 190, 90, .2);
+    }
+    .new-year {
+      margin: 12px auto 0;
+      color: #fff0d0;
+      font-size: clamp(1.12rem, 4vw, 1.65rem);
+      line-height: 1.5;
+    }
+    .tree-wrap { width: min(100%, 410px); margin: 12px auto 0; }
+    .tree-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 18px 24px rgba(0,0,0,.25));
+    }
+    .wish {
+      max-width: 590px;
+      margin: 0 auto 16px;
+      color: #eee7d9;
+      font-size: clamp(1rem, 3vw, 1.18rem);
+      line-height: 1.85;
+    }
+    .signature-block { margin: 20px auto 8px; }
+    .signature-label {
+      margin: 0 0 2px;
+      color: #d7c8a6;
+      font: .68rem Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .signature { display: block; width: min(90%, 330px); height: auto; margin: 0 auto; }
+    .signature .shadow {
+      fill: none; stroke: #04132d; stroke-width: 11;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .signature .main {
+      fill: none; stroke: url(#ink); stroke-width: 6.2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .signature .shine {
+      fill: none; stroke: #b8edff; stroke-width: 1.25;
+      stroke-linecap: round; opacity: .9;
+    }
+    .signature-caption { margin: -2px 0 0; color: #c7d8ed; font: italic 1rem Georgia, serif; }
+    .song-card {
+      width: min(100%, 570px);
+      margin: 26px auto 0;
+      padding: 22px 20px;
+      border: 1px solid rgba(248, 223, 160, .3);
+      border-radius: 22px;
+      background: rgba(3, 13, 29, .48);
+      box-shadow: 0 12px 34px rgba(0,0,0,.16);
+      backdrop-filter: blur(6px);
+    }
+    .song-card h2 {
+      margin: 0 0 7px;
+      color: var(--gold);
+      font-size: 1.45rem;
+      font-weight: 400;
+    }
+    .song-note { margin: 0 0 15px; color: #c7d1df; font: .8rem/1.5 Arial, sans-serif; }
+    .lyrics { margin: 0; color: #f4ead6; font-size: 1rem; line-height: 1.85; }
+    .lyrics p { margin: 12px 0; }
+    .chorus { color: #ffe1a0; font-style: italic; }
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin: 23px auto 0;
+    }
+    button {
+      min-height: 46px;
+      border: 1px solid rgba(255, 221, 150, .78);
+      border-radius: 999px;
+      padding: 12px 19px;
+      color: #fff0ce;
+      background: rgba(255,255,255,.07);
+      font: .9rem Arial, sans-serif;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      background: rgba(255,217,130,.15);
+      box-shadow: 0 5px 22px rgba(255,215,130,.13);
+    }
+    button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    .hint { min-height: 1.2em; margin: 12px 0 0; color: #cfdae9; font: .78rem Arial, sans-serif; }
+    .footer {
+      margin: 25px 0 0;
+      color: #b8ad98;
+      font: .67rem Arial, sans-serif;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    @media (max-width: 420px) {
+      .page { padding-top: 28px; }
+      .song-card { padding: 19px 14px; }
+      button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <p class="eyebrow">Un deseo lleno de luz y cariño</p>
+    <h1>¡FELIZ NAVIDAD!</h1>
+    <p class="new-year">Y un próspero Año Nuevo ✨</p>
+
+    <div class="tree-wrap">
+      <svg viewBox="0 0 400 390" role="img" aria-label="Árbol navideño decorado">
+        <defs>
+          <linearGradient id="green1" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#45a878"/><stop offset=".48" stop-color="#176447"/><stop offset="1" stop-color="#073b31"/>
+          </linearGradient>
+          <linearGradient id="green2" x1="0" y1="0" x2="1" y2="0">
+            <stop stop-color="#2c865d"/><stop offset=".5" stop-color="#15573f"/><stop offset="1" stop-color="#0a3b31"/>
+          </linearGradient>
+          <linearGradient id="wood"><stop stop-color="#583322"/><stop offset=".5" stop-color="#a16b43"/><stop offset="1" stop-color="#523020"/></linearGradient>
+          <radialGradient id="goldBall"><stop stop-color="#fff4c4"/><stop offset=".5" stop-color="#f5d17a"/><stop offset="1" stop-color="#a96d27"/></radialGradient>
+          <radialGradient id="redBall"><stop stop-color="#ffd0b8"/><stop offset=".5" stop-color="#c74e59"/><stop offset="1" stop-color="#702a3b"/></radialGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <ellipse cx="200" cy="370" rx="110" ry="10" fill="#020812" opacity=".5"/>
+        <path d="M178 303h44l9 68h-62z" fill="url(#wood)"/>
+        <path d="M200 22c-16 29-29 51-45 70l19-4-34 34 23-5-42 39 31-5-49 45 39-5-58 48 59-12-18 31c47 24 107 24 150 0l-18-31 59 12-58-48 39 5-49-45 31 5-42-39 23 5-34-34 19 4c-16-19-29-41-45-70z" fill="url(#green1)" stroke="#073c30" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M200 35c-12 30-24 50-38 72l25-8-47 51 30-7-53 54 39-8-53 57 55-14-13 29c34 15 77 15 110 0l-13-29 55 14-53-57 39 8-53-54 30 7-47-51 25 8c-14-22-26-42-38-72z" fill="url(#green2)" opacity=".45"/>
+        <g fill="none" stroke="#a6d69a" stroke-width="2" stroke-linecap="round" opacity=".55">
+          <path d="M189 75l-20 19m43-13 17 20M163 126l-28 25m57-20 22 19M139 184l-35 27m67-21 28 17M119 240l-29 23m66-17 27 16M226 113l25 21m-4 42 32 22m-41 47 30 19"/>
+        </g>
+        <path d="M164 111c39 14 78 25 88 49 10 23-30 33-91 44-49 9-52 35-13 51 42 17 91 18 116 40" fill="none" stroke="#f6d990" stroke-width="2.2" opacity=".9"/>
+        <path d="M200 3l7 17 18 1-14 12 5 18-16-10-16 10 5-18-14-12 18-1z" fill="#ffe7a3" stroke="#fff5cd" stroke-width="1.5" filter="url(#glow)"/>
+        <g stroke="#f6e4ba" stroke-width="1">
+          <circle cx="183" cy="111" r="8" fill="url(#redBall)"/><circle cx="228" cy="144" r="8" fill="url(#goldBall)"/><circle cx="147" cy="177" r="9" fill="url(#goldBall)"/><circle cx="264" cy="190" r="9" fill="url(#redBall)"/><circle cx="205" cy="211" r="8" fill="url(#goldBall)"/><circle cx="112" cy="251" r="9" fill="url(#redBall)"/><circle cx="174" cy="259" r="8" fill="url(#goldBall)"/><circle cx="243" cy="260" r="9" fill="url(#redBall)"/><circle cx="291" cy="250" r="8" fill="url(#goldBall)"/>
+        </g>
+        <g filter="url(#glow)">
+          <circle class="bulb" cx="170" cy="108" r="3.2" fill="#fff0a5"/><circle class="bulb" cx="251" cy="151" r="3.3" fill="#b8f2dc"/><circle class="bulb" cx="132" cy="193" r="3.4" fill="#ffbd9f"/><circle class="bulb" cx="282" cy="208" r="3.4" fill="#fff0a5"/><circle class="bulb" cx="163" cy="234" r="3.4" fill="#b8f2dc"/><circle class="bulb" cx="231" cy="247" r="3.4" fill="#ffbd9f"/><circle class="bulb" cx="280" cy="275" r="3.4" fill="#fff0a5"/><circle class="bulb" cx="141" cy="276" r="3.4" fill="#b8f2dc"/>
+        </g>
+        <g>
+          <rect x="82" y="329" width="66" height="42" rx="3" fill="#a84053"/><rect x="108" y="329" width="12" height="42" fill="#f4d48c"/><rect x="76" y="322" width="78" height="12" rx="3" fill="#c95865"/><path d="M114 323c-22-21-29-2-4 8 24-10 17-29 4-8z" fill="none" stroke="#f4d48c" stroke-width="4"/>
+          <rect x="263" y="339" width="58" height="32" rx="3" fill="#315f83"/><rect x="286" y="339" width="11" height="32" fill="#f4d48c"/><rect x="257" y="332" width="70" height="11" rx="3" fill="#4b7fa3"/><path d="M292 333c-18-17-23-2-3 8 20-8 15-25 3-8z" fill="none" stroke="#f4d48c" stroke-width="4"/>
+        </g>
+      </svg>
+    </div>
+
+    <p class="wish">
+      Que esta Navidad llene sus hogares de amor, paz y alegría.<br>
+      Que nunca falten motivos para sonreír, sueños por cumplir y personas especiales con quienes compartir.<br>
+      ¡Que el próximo año venga lleno de nuevas oportunidades, salud y muchas bendiciones! ❤️
+    </p>
+
+    <section class="signature-block" aria-label="Firma B y A">
+      <p class="signature-label">Con cariño</p>
+      <svg class="signature" viewBox="0 0 300 245" role="img" aria-label="Firma artística de B y A entrelazadas">
+        <defs><linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#79ddff"/><stop offset=".38" stop-color="#168df0"/><stop offset=".72" stop-color="#0065d2"/><stop offset="1" stop-color="#42b8ff"/></linearGradient></defs>
+        <g class="shadow">
+          <path d="M58 205 C60 173 76 143 94 116 C109 94 126 93 138 109 C151 128 137 158 111 164 C87 170 70 151 80 132 C96 105 133 111 166 139 C183 154 199 165 217 174"/>
+          <path d="M119 216 C119 169 129 99 156 39 C164 20 177 10 184 17 C192 25 180 62 173 91 C162 139 153 190 174 205 C192 218 220 201 237 177 C258 148 266 104 253 78 C242 56 223 66 205 91 C188 115 174 136 150 130 C129 124 119 114 107 101"/>
+          <path d="M116 127 C144 119 177 120 205 132"/>
+        </g>
+        <g class="main">
+          <path d="M58 205 C60 173 76 143 94 116 C109 94 126 93 138 109 C151 128 137 158 111 164 C87 170 70 151 80 132 C96 105 133 111 166 139 C183 154 199 165 217 174"/>
+          <path d="M119 216 C119 169 129 99 156 39 C164 20 177 10 184 17 C192 25 180 62 173 91 C162 139 153 190 174 205 C192 218 220 201 237 177 C258 148 266 104 253 78 C242 56 223 66 205 91 C188 115 174 136 150 130 C129 124 119 114 107 101"/>
+          <path d="M116 127 C144 119 177 120 205 132"/>
+        </g>
+        <g class="shine"><path d="M61 202 C65 174 82 145 99 120 C110 104 124 101 132 111"/><path d="M122 209 C124 164 137 91 162 39 C168 26 176 18 181 19"/><path d="M179 201 C199 209 225 187 241 160 C254 137 260 105 251 83"/></g>
+      </svg>
+      <p class="signature-caption">B &amp; A</p>
+    </section>
+
+    <section class="song-card" aria-labelledby="song-title">
+      <h2 id="song-title">❄ Una Navidad para compartir ❄</h2>
+      <p class="song-note">Canción original · melodía navideña instrumental y letra en español</p>
+      <div class="lyrics">
+        <p>
+          Ya las estrellas brillan, la noche tiene color,<br>
+          se encienden las ventanitas y se llena el mundo de amor.<br>
+          Que suenen hoy las campanas, que venga la felicidad,<br>
+          abramos nuestros corazones, ¡llegó la Navidad!
+        </p>
+        <p class="chorus">
+          Feliz Navidad, que haya paz en cada hogar,<br>
+          abrazos y esperanza, mil razones para soñar.<br>
+          Feliz Navidad, que la alegría pueda estar<br>
+          con todos los que queremos, hoy y siempre, en cada lugar.
+        </p>
+        <p>
+          Y cuando llegue otro año, que traiga luz al caminar,<br>
+          salud, cariño y sueños nuevos que podamos alcanzar.<br>
+          Que nunca falte una mano, ni una sonrisa que brindar,<br>
+          unidos en esta vida, tenemos mucho que celebrar.
+        </p>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="fireworksButton" type="button">🎆 ¡Ver fuegos artificiales!</button>
+      <button id="musicButton" type="button">♫ Reproducir canción</button>
+      <button id="lyricsButton" type="button">🔊 Escuchar la letra</button>
+    </div>
+    <p class="hint" id="hint" aria-live="polite">Pulsa los botones para encender la magia navideña ✨</p>
+    <p class="footer">Que la magia de la Navidad los acompañe siempre</p>
+  </main>
+
+  <script>
+    // NIEVE: cae continuamente y se adapta al tamaño de pantalla.
+    const snowCanvas = document.getElementById('snow');
+    const snowCtx = snowCanvas.getContext('2d');
+    let flakes = [];
+    function resizeSnow() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      snowCanvas.width = Math.floor(innerWidth * dpr);
+      snowCanvas.height = Math.floor(innerHeight * dpr);
+      snowCanvas.style.width = innerWidth + 'px';
+      snowCanvas.style.height = innerHeight + 'px';
+      snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      flakes = Array.from({ length: Math.min(115, Math.floor(innerWidth / 5)) }, () => ({
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight,
+        r: .8 + Math.random() * 2.3,
+        speed: .55 + Math.random() * 1.55,
+        drift: -.45 + Math.random() * .9,
+        alpha: .35 + Math.random() * .6
+      }));
+    }
+    function drawSnow() {
+      snowCtx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const f of flakes) {
+        snowCtx.beginPath();
+        snowCtx.fillStyle = `rgba(255,255,255,${f.alpha})`;
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fill();
+        f.y += f.speed;
+        f.x += f.drift + Math.sin(f.y / 45) * .25;
+        if (f.y > innerHeight + 6) { f.y = -8; f.x = Math.random() * innerWidth; }
+        if (f.x < -8) f.x = innerWidth + 5;
+        if (f.x > innerWidth + 8) f.x = -5;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    window.addEventListener('resize', resizeSnow);
+    resizeSnow();
+    drawSnow();
+
+    // FUEGOS ARTIFICIALES QUE SE CONVIERTEN EN LAS LETRAS FELIZ NAVIDAD.
+    const fireCanvas = document.getElementById('fireworks');
+    const fctx = fireCanvas.getContext('2d');
+    const hint = document.getElementById('hint');
+    let particles = [];
+    let fireworksActive = false;
+    let animationFrame = null;
+    let textTargets = [];
+    let textStartedAt = 0;
+
+    function resizeFireworks() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fireCanvas.width = Math.floor(innerWidth * dpr);
+      fireCanvas.height = Math.floor(innerHeight * dpr);
+      fireCanvas.style.width = innerWidth + 'px';
+      fireCanvas.style.height = innerHeight + 'px';
+      fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeFireworks);
+    resizeFireworks();
+
+    function createTextTargets() {
+      const off = document.createElement('canvas');
+      const octx = off.getContext('2d');
+      const w = Math.min(innerWidth - 28, 900);
+      const h = Math.min(210, Math.max(125, innerHeight * .23));
+      off.width = Math.floor(w);
+      off.height = Math.floor(h);
+      let fontSize = Math.min(92, w / 8.1, h * .43);
+      octx.fillStyle = '#fff';
+      octx.textAlign = 'center';
+      octx.textBaseline = 'middle';
+      octx.font = `900 ${fontSize}px Arial, sans-serif`;
+      while (octx.measureText('FELIZ NAVIDAD').width > w - 10 && fontSize > 20) {
+        fontSize -= 2;
+        octx.font = `900 ${fontSize}px Arial, sans-serif`;
+      }
+      octx.fillText('FELIZ NAVIDAD', w / 2, h / 2);
+      const data = octx.getImageData(0, 0, off.width, off.height).data;
+      const points = [];
+      const step = innerWidth < 500 ? 4 : 5;
+      for (let y = 0; y < off.height; y += step) {
+        for (let x = 0; x < off.width; x += step) {
+          if (data[(y * off.width + x) * 4 + 3] > 120) points.push({
+            x: (innerWidth - w) / 2 + x,
+            y: innerHeight * .49 - h / 2 + y
+          });
+        }
+      }
+      return points;
+    }
+
+    function burst(x, y, color, count = 58) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.2 + Math.random() * 4.6;
+        particles.push({
+          x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          tx: null, ty: null, color, life: 1, decay: .006 + Math.random() * .009,
+          size: 1 + Math.random() * 2.4, drag: .984, gravity: .026 + Math.random() * .025
+        });
+      }
+    }
+
+    function launchFireworks() {
+      if (fireworksActive) {
+        particles = [];
+      }
+      fireworksActive = true;
+      textTargets = createTextTargets();
+      particles = [];
+      textStartedAt = performance.now() + 1450;
+      const colors = ['#ffe7a3', '#79ddff', '#ff8fb2', '#a8ffcf', '#ffffff', '#bba5ff'];
+      burst(innerWidth * .2, innerHeight * .28, colors[0], 65);
+      burst(innerWidth * .78, innerHeight * .24, colors[1], 65);
+      burst(innerWidth * .5, innerHeight * .17, colors[2], 75);
+      // Pequeñas explosiones adicionales mientras se dibuja el saludo.
+      setTimeout(() => { if (fireworksActive) burst(innerWidth * .34, innerHeight * .34, '#a8ffcf', 45); }, 500);
+      setTimeout(() => { if (fireworksActive) burst(innerWidth * .68, innerHeight * .35, '#bba5ff', 45); }, 850);
+      hint.textContent = '¡Mira cómo los fuegos artificiales forman tu saludo! 🎆';
+      if (animationFrame) cancelAnimationFrame(animationFrame);
+      animateFireworks();
+    }
+
+    function animateFireworks() {
+      fctx.clearRect(0, 0, innerWidth, innerHeight);
+      const now = performance.now();
+      if (now >= textStartedAt && textTargets.length) {
+        const needed = Math.min(textTargets.length, 950);
+        // Se escogen puntos distribuidos por toda la frase para dibujar letras legibles.
+        const stride = Math.max(1, Math.floor(textTargets.length / needed));
+        const chosen = textTargets.filter((_, i) => i % stride === 0).slice(0, 950);
+        while (particles.length < chosen.length) {
+          const target = chosen[particles.length];
+          const originX = Math.random() * innerWidth;
+          const originY = innerHeight + Math.random() * 100;
+          particles.push({ x: originX, y: originY, vx: (Math.random() - .5) * 3,
+            vy: -2 - Math.random() * 3, tx: target.x, ty: target.y,
+            color: ['#ffe7a3','#79ddff','#ffffff','#ff9db7'][Math.floor(Math.random()*4)],
+            life: 1, size: 1.4 + Math.random() * 1.1, formed: true });
+        }
+        for (let i = 0; i < chosen.length; i++) {
+          const p = particles[i];
+          if (p && p.tx == null) { p.tx = chosen[i].x; p.ty = chosen[i].y; p.formed = true; }
+        }
+      }
+
+      const remaining = [];
+      for (const p of particles) {
+        if (p.formed) {
+          p.x += (p.tx - p.x) * .085;
+          p.y += (p.ty - p.y) * .085;
+          p.life = now < textStartedAt + 5200 ? 1 : Math.max(0, p.life - .009);
+        } else {
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= p.decay;
+        }
+        if (p.life > 0 && p.x > -20 && p.x < innerWidth + 20 && p.y < innerHeight + 30) {
+          fctx.globalAlpha = Math.min(1, p.life);
+          fctx.fillStyle = p.color;
+          fctx.shadowBlur = p.formed ? 10 : 12;
+          fctx.shadowColor = p.color;
+          fctx.beginPath();
+          fctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fctx.fill();
+          remaining.push(p);
+        }
+      }
+      fctx.globalAlpha = 1;
+      fctx.shadowBlur = 0;
+      particles = remaining;
+
+      if (now < textStartedAt + 6500 || particles.length > 0) {
+        animationFrame = requestAnimationFrame(animateFireworks);
+      } else {
+        fireworksActive = false;
+        fctx.clearRect(0, 0, innerWidth, innerHeight);
+        hint.textContent = '¡Feliz Navidad y un próspero Año Nuevo! ❤️';
+      }
+    }
+    document.getElementById('fireworksButton').addEventListener('click', launchFireworks);
+
+    // CANCIÓN ORIGINAL: melodía instrumental con Web Audio (no usa archivos externos).
+    // La letra es original y se muestra completa en la tarjeta de la página.
+    let audioCtx = null;
+    let musicTimer = null;
+    let musicOn = false;
+    let noteIndex = 0;
+    const melody = [
+      523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 698.46, 783.99,
+      880.00, 783.99, 698.46, 659.25, 587.33, 523.25, 587.33, 659.25,
+      698.46, 783.99, 880.00, 987.77, 880.00, 783.99, 698.46, 659.25,
+      587.33, 659.25, 698.46, 783.99, 659.25, 587.33, 523.25, 523.25
+    ];
+
+    function playTone(freq, duration = .48, volume = .075, type = 'sine') {
+      if (!audioCtx) return;
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(.0001, t);
+      gain.gain.exponentialRampToValueAtTime(volume, t + .025);
+      gain.gain.exponentialRampToValueAtTime(.0001, t + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + duration + .03);
+    }
+
+    async function startMusic() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        hint.textContent = 'Tu navegador no permite reproducir esta melodía.';
+        return;
+      }
+      audioCtx = audioCtx || new AudioContextClass();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
+      musicOn = true;
+      document.getElementById('musicButton').textContent = 'Ⅱ Pausar canción';
+      playTone(melody[noteIndex % melody.length], .55, .075, 'sine');
+      noteIndex++;
+      musicTimer = setInterval(() => {
+        const note = melody[noteIndex % melody.length];
+        playTone(note, .5, .075, 'sine');
+        // Nota suave de acompañamiento, como campanita.
+        if (noteIndex % 4 === 0) playTone(note / 2, .8, .025, 'triangle');
+        noteIndex++;
+      }, 510);
+      hint.textContent = 'Sonando: “Una Navidad para compartir” 🎶';
+    }
+
+    function stopMusic() {
+      musicOn = false;
+      clearInterval(musicTimer);
+      musicTimer = null;
+      document.getElementById('musicButton').textContent = '♫ Reproducir canción';
+      hint.textContent = 'La melodía está en pausa.';
+    }
+
+    document.getElementById('musicButton').addEventListener('click', async () => {
+      if (musicOn) stopMusic();
+      else await startMusic();
+    });
+
+    // El navegador lee la letra en español si tiene síntesis de voz disponible.
+    document.getElementById('lyricsButton').addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) {
+        hint.textContent = 'Este navegador no ofrece lectura de voz. La letra completa está escrita arriba.';
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const lyrics = [
+        'Ya las estrellas brillan, la noche tiene color. Se encienden las ventanitas y se llena el mundo de amor. Que suenen hoy las campanas, que venga la felicidad. Abramos nuestros corazones, llegó la Navidad.',
+        'Feliz Navidad, que haya paz en cada hogar. Abrazos y esperanza, mil razones para soñar. Feliz Navidad, que la alegría pueda estar con todos los que queremos, hoy y siempre, en cada lugar.',
+        'Y cuando llegue otro año, que traiga luz al caminar. Salud, cariño y sueños nuevos que podamos alcanzar. Que nunca falte una mano, ni una sonrisa que brindar. Unidos en esta vida, tenemos mucho que celebrar.'
+      ].join(' ');
+      const utterance = new SpeechSynthesisUtterance(lyrics);
+      utterance.lang = 'es';
+      utterance.rate = .88;
+      utterance.pitch = 1.08;
+      window.speechSynthesis.speak(utterance);
+      hint.textContent = 'El dispositivo está leyendo la letra en voz alta. 🔊';
+    });
+  </script>
+</body>
+</html>
